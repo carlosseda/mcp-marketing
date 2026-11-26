@@ -1,0 +1,55 @@
+{
+  "name": "mcp-marketing",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Secure MCP data layer for marketing analytics and bookings",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "sync": "node dist/sync.js",
+    "sync:dev": "tsx src/sync.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "smoke": "tsx scripts/mcp-smoke.ts",
+    "status:panel": "tsx scripts/status-panel.ts",
+    "report:warehouse": "tsx scripts/warehouse-report.ts",
+    "report:sheets": "tsx scripts/export-sheets-report.ts",
+    "oauth": "tsx scripts/google-oauth.ts",
+    "business-discover": "tsx scripts/business-discover.ts",
+    "google-discover": "tsx scripts/google-discover.ts",
+    "meta-token": "tsx scripts/meta-token.ts",
+    "ads:preflight": "tsx scripts/ads-write-preflight.ts",
+    "linkedin": "tsx scripts/linkedin.ts"
+  },
+  "dependencies": {
+    "@google-analytics/data": "^7.1.0",
+    "@google-cloud/bigquery": "^9.1.0",
+    "@modelcontextprotocol/express": "^2.0.0",
+    "@modelcontextprotocol/node": "^2.0.0",
+    "@modelcontextprotocol/server": "^2.0.0",
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "googleapis": "^181.0.0",
+    "imapflow": "^2.12.2",
+    "jose": "^6.2.12",
+    "mysql2": "^3.24.4",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.0.0",
+    "@types/big.js": "^7.0.0",
+    "@types/express": "^5.0.0",
+    "@types/node": "^24.0.0",
+    "@types/supertest": "^6.0.0",
+    "supertest": "^7.1.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^5.0.1"
+  }
+}

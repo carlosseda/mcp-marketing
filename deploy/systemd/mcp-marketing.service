@@ -1,0 +1,28 @@
+[Unit]
+Description=Marketing MCP
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=marketing-mcp
+Group=marketing-mcp
+WorkingDirectory=/opt/mcp-marketing
+StateDirectory=mcp-marketing
+StateDirectoryMode=0700
+LogsDirectory=mcp-marketing
+LogsDirectoryMode=0700
+Environment=GOOGLE_ADS_DRAFT_DIR=/var/lib/mcp-marketing/ads-drafts
+EnvironmentFile=/etc/mcp-marketing.env
+ExecStart=/usr/bin/node /opt/mcp-marketing/dist/index.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/mcp-marketing
+
+[Install]
+WantedBy=multi-user.target
+

@@ -1,0 +1,29 @@
+node_modules/
+.npm-cache/
+dist/
+coverage/
+data/ads-drafts/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.codex-remote-attachments/
+credentials/
+secrets/
+*.pem
+*.key
+*service-account*.json
+*-sa.json
+
+# Local Google service-account credentials.
+google-analytics.json
+
+# Private diagnostic snapshots and provider evidence.
+output/status/
+data/social-reports/
+data/integration-discovery/
+
+# Generated business data, email snapshots and reports stay local.
+/data/
+/output/

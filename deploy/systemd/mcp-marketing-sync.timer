@@ -1,0 +1,11 @@
+[Unit]
+Description=Run Marketing warehouse synchronization daily
+
+[Timer]
+OnCalendar=*-*-* 04:15:00 UTC
+Persistent=true
+RandomizedDelaySec=10m
+Unit=mcp-marketing-sync.service
+
+[Install]
+WantedBy=timers.target

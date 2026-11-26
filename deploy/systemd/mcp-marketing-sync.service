@@ -1,0 +1,17 @@
+[Unit]
+Description=Marketing warehouse synchronization
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=marketing-sync
+Group=marketing-sync
+WorkingDirectory=/opt/mcp-marketing
+EnvironmentFile=/etc/mcp-marketing-sync.env
+ExecStart=/usr/bin/node /opt/mcp-marketing/dist/sync.js --provider=all
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
