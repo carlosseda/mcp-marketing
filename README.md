@@ -42,18 +42,25 @@ y mantén `HOST=127.0.0.1`; esa opción está bloqueada en producción.
 Una instalación corresponde a un proyecto. Para varios negocios, utiliza procesos,
 configuraciones y credenciales separados.
 
-| Integración | Configuración principal |
-| --- | --- |
-| GA4 | `GA4_PROPERTY_ID`, credenciales Google; `GA4_MEASUREMENT_ID` es informativo |
-| Search Console | `SEARCH_CONSOLE_SITE_URL` exacto y credenciales con acceso a la propiedad |
-| BigQuery | `GOOGLE_CLOUD_PROJECT`, `BIGQUERY_DATASET`, credenciales y datasets permitidos |
-| Google Ads | `GOOGLE_ADS_CUSTOMER_ID` y OAuth del proyecto; manager opcional |
-| Google Business Profile | Cuenta, ubicación y OAuth en `GOOGLE_BUSINESS_*` |
-| Meta social | `META_ACCESS_TOKEN` y Page y/o Instagram ID |
-| LinkedIn | Community Management: `LINKEDIN_ACCESS_TOKEN` y `LINKEDIN_ORGANIZATION_ID`; ver [guía](docs/LINKEDIN.md) |
-| Meta Ads | `META_ADS_ACCESS_TOKEN` y `META_ADS_ACCOUNT_ID` independientes |
-| Stripe | `STRIPE_RESTRICTED_KEY` con lectura de Payment Intents |
-| Reservas MySQL | `BOOKINGS_DATABASE_URL` y adaptación al contrato SQL incluido |
+### Qué puedes conectar
+
+| Integración | Qué puedes consultar | Configuración principal |
+| --- | --- | --- |
+| Google Analytics 4 | Tráfico, adquisición, eventos, conversiones y embudos | `GA4_PROPERTY_ID` y credenciales con acceso a la propiedad |
+| Google Search Console | Consultas, páginas, clics, impresiones y posición en Google | `SEARCH_CONSOLE_SITE_URL` exacto y credenciales con acceso a la propiedad |
+| Google Ads | Campañas, palabras clave, términos de búsqueda y rendimiento | `GOOGLE_ADS_CUSTOMER_ID` y OAuth; cuenta administradora opcional |
+| Google Business Profile | Datos, métricas, reseñas y búsquedas de la ficha del negocio | Cuenta, ubicación y OAuth en `GOOGLE_BUSINESS_*` |
+| Instagram profesional | Publicaciones, rendimiento y estadísticas de audiencia | `META_ACCESS_TOKEN` y `META_INSTAGRAM_ACCOUNT_ID` |
+| Página de Facebook | Datos básicos de la página y publicaciones con texto, fecha y enlace | `META_ACCESS_TOKEN` y `META_FACEBOOK_PAGE_ID` |
+| Meta Ads | Cuenta, campañas, conjuntos de anuncios, anuncios y rendimiento | `META_ADS_ACCESS_TOKEN` y `META_ADS_ACCOUNT_ID` |
+| LinkedIn empresa | Publicaciones y estadísticas orgánicas de la página | `LINKEDIN_ACCESS_TOKEN` y `LINKEDIN_ORGANIZATION_ID` según la [guía de LinkedIn](docs/LINKEDIN.md) |
+| LinkedIn personal | Identidad, seguidores y analítica de publicaciones del perfil autorizado | OAuth de miembro según la [guía de LinkedIn](docs/LINKEDIN.md#perfil-personal-y-empresa-autorización-conjunta) |
+| Stripe | Pagos y totales por moneda | `STRIPE_RESTRICTED_KEY` con permiso de lectura de Payment Intents |
+| MySQL | Reservas y datos de atribución del sistema de reservas | `BOOKINGS_DATABASE_URL` y adaptación al [contrato SQL](docs/ADAPTING.md) |
+| BigQuery | Consultas SQL de lectura para analizar y cruzar datos del almacén | `GOOGLE_CLOUD_PROJECT`, `BIGQUERY_DATASET`, credenciales y datasets permitidos |
+| Google Cloud | Estado de las APIs del proyecto, habilitadas o deshabilitadas | `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_PROJECT_NUMBER` y [permiso de lectura de Service Usage](#google-cloud-consulta-del-estado-de-apis) |
+| Google Sheets | Pestañas y rangos de la hoja configurada. El proyecto también ofrece exportación manual de informes | `GOOGLE_SHEETS_SPREADSHEET_ID` y [credenciales para Sheets](#google-sheets-lectura-del-mcp-e-informe-exportable) |
+| Correo IMAP | Fecha de recepción, remitente, asunto y estado de lectura de INBOX | `EMAIL_IMAP_HOST`, `EMAIL_IMAP_USER` y `EMAIL_IMAP_PASSWORD` con [IMAP sobre TLS](#correo-y-seguimiento-operativo) |
 
 El archivo [.env.example](.env.example) contiene las variables, límites y flags
 completos. Los tokens y contraseñas nunca se publican como recursos MCP.
@@ -127,8 +134,12 @@ argumentos. Las herramientas de lectura no modifican proveedores.
 | Meta | `meta_account_overview`, `meta_content`, `meta_content_performance`, `meta_audience`, `meta_referral_traffic` |
 | Facebook | `facebook_posts`: texto, fecha y enlace de publicaciones propias de la página; sin contadores de interacción |
 | Meta Ads | `meta_ads_account`, `meta_ads_campaigns`, `meta_ads_adsets`, `meta_ads_ads`, `meta_ads_insights` |
+| LinkedIn empresa | `linkedin_organization`, `linkedin_posts`, `linkedin_content_statistics`, `linkedin_followers_statistics`, `linkedin_page_statistics` |
+| LinkedIn personal | `linkedin_member_profile`, `linkedin_member_post_statistics`, `linkedin_member_followers_statistics` |
 | Business Profile | `business_profile_overview`, `business_profile_performance`, `business_profile_reviews`, `business_profile_searches` |
 | Google Ads | Informes, `ads_query`, `ads_api_request` y flujo opcional de borradores de campañas |
+| Google Sheets | `google_sheets_info`, `google_sheets_read` |
+| Correo IMAP | `email_messages` |
 
 Los recursos usan el esquema genérico `marketing://`:
 
